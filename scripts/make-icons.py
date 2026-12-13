@@ -1,8 +1,9 @@
-# Generates the Simple app icons (Matt's green circle + a "SIMPLE" pill) into public/.
+# Generates the Simple app icons (Matt's circle layout in amiodarone purple + a "SIMPLE" pill) into public/.
 # Usage: python3 scripts/make-icons.py public   (needs Pillow and DejaVu Sans Bold)
 import sys
 from PIL import Image, ImageDraw, ImageFont
-GREEN=(16,185,129,255); WHITE=(255,255,255,255)
+BG=(168,85,247,255)  # Tailwind purple-500: the amiodarone tile purple at icon strength
+WHITE=(255,255,255,255)
 FONT='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 S=2048  # draw big, downsample
 def draw(maskable=False, bg_white=False):
@@ -10,9 +11,9 @@ def draw(maskable=False, bg_white=False):
     d=ImageDraw.Draw(im)
     c=S/2
     if maskable:
-        d.rectangle([0,0,S,S],fill=GREEN); scale=0.80  # content inside 80% safe zone
+        d.rectangle([0,0,S,S],fill=BG); scale=0.80  # content inside 80% safe zone
     else:
-        r=S*231/512; d.ellipse([c-r,c-r,c+r,c+r],fill=GREEN); scale=1.0
+        r=S*231/512; d.ellipse([c-r,c-r,c+r,c+r],fill=BG); scale=1.0
     k=S*scale/512
     f=ImageFont.truetype(FONT,int(86*k))
     lines=['THE','BIG','ONE']; lh=90*k; top=c-170*k
@@ -22,7 +23,7 @@ def draw(maskable=False, bg_white=False):
     fs=ImageFont.truetype(FONT,int(36*k))
     pw,ph=250*k,60*k; py=c+116*k
     d.rounded_rectangle([c-pw/2,py,c+pw/2,py+ph],radius=ph/2,fill=WHITE)
-    d.text((c,py+ph/2),'SIMPLE',font=fs,fill=GREEN,anchor='mm')
+    d.text((c,py+ph/2),'SIMPLE',font=fs,fill=BG,anchor='mm')
     return im
 out=sys.argv[1]
 def save(im,size,path,rgb=False):
